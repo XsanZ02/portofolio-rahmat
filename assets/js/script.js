@@ -13,6 +13,22 @@
     });
   }
 
+  document.querySelectorAll('img[loading="lazy"]').forEach(function (image) {
+    function showImage() {
+      image.classList.remove('is-loading');
+      image.classList.add('is-loaded');
+    }
+
+    if (image.complete) {
+      showImage();
+      return;
+    }
+
+    image.classList.add('is-loading');
+    image.addEventListener('load', showImage, { once: true });
+    image.addEventListener('error', showImage, { once: true });
+  });
+
   var wrap = document.getElementById('portrait');
   var fine = window.matchMedia('(pointer: fine)').matches;
 
@@ -79,6 +95,7 @@
   function setMenu(open) {
     if (!menu || !menuBtn) return;
     menu.classList.toggle('open', open);
+    menu.inert = !open;
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.textContent = open ? '✕' : '≡';
     menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
@@ -90,12 +107,29 @@
     });
 
     menu.addEventListener('click', function (e) {
-      if (e.target.closest('a')) setMenu(false);
+      if (e.target.closest('a')) {
+        setMenu(false);
+        menuBtn.focus({ preventScroll: true });
+      }
     });
   }
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') setMenu(false);
+    if (e.key !== 'Escape') return;
+    if (certificateDialog && certificateDialog.open) {
+      e.preventDefault();
+      closeCertificateDialog();
+      return;
+    }
+    if (projectDialog && projectDialog.open) {
+      e.preventDefault();
+      closeProjectDialog();
+      return;
+    }
+    if (menu && menu.classList.contains('open')) {
+      setMenu(false);
+      menuBtn && menuBtn.focus({ preventScroll: true });
+    }
   });
 
   window.addEventListener('resize', function () {
@@ -103,6 +137,29 @@
   });
 
   var pageSections = Array.from(document.querySelectorAll('main > section'));
+  var sectionNavigation = Array.from(document.querySelectorAll('.nav-links a, .mobile-menu a'))
+    .map(function (link) {
+      return { link: link, target: document.getElementById(link.getAttribute('href').slice(1)) };
+    })
+    .filter(function (item) {
+      return item.target;
+    });
+
+  function updateNavigationState() {
+    var viewportCenter = window.innerHeight * 0.5;
+    var activeTarget = sectionNavigation.reduce(function (active, item) {
+      var rect = item.target.getBoundingClientRect();
+      return rect.top <= viewportCenter && rect.bottom > viewportCenter ? item.target : active;
+    }, null);
+
+    sectionNavigation.forEach(function (item) {
+      if (item.target === activeTarget) {
+        item.link.setAttribute('aria-current', 'location');
+      } else {
+        item.link.removeAttribute('aria-current');
+      }
+    });
+  }
 
   function scrollToPageSection(target, behavior) {
     if (!target) return;
@@ -111,22 +168,6 @@
       block: 'start',
       inline: 'nearest'
     });
-  }
-
-  function getCurrentPageIndex() {
-    if (pageSections.length === 0) return 0;
-    var viewportCenter = window.innerHeight * 0.5;
-    return pageSections.reduce(function (closest, section, index) {
-      var sectionCenter = section.getBoundingClientRect().top + section.getBoundingClientRect().height * 0.5;
-      var distance = Math.abs(sectionCenter - viewportCenter);
-      return distance < closest.distance ? { index: index, distance: distance } : closest;
-    }, { index: 0, distance: Infinity }).index;
-  }
-
-  function movePage(direction) {
-    if (!pageSections.length) return;
-    var nextIndex = Math.max(0, Math.min(pageSections.length - 1, getCurrentPageIndex() + direction));
-    scrollToPageSection(pageSections[nextIndex], reduce ? 'auto' : 'smooth');
   }
 
   document.querySelectorAll('[data-target]').forEach(function (button) {
@@ -145,23 +186,6 @@
       event.preventDefault();
       scrollToPageSection(target, reduce ? 'auto' : 'smooth');
     });
-  });
-
-  var wheelLock = false;
-
-  document.addEventListener('keydown', function (event) {
-    var target = event.target;
-    var isTyping = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
-    var inProjectGrid = target && target.closest && target.closest('.project-grid');
-    var inProjectDialog = projectDialog && projectDialog.open && projectDialog.contains(target);
-    var key = event.key;
-    if (isTyping || inProjectGrid || inProjectDialog || ['Escape', 'Tab'].indexOf(key) !== -1) return;
-    if ((key === 'PageDown' || key === 'ArrowDown') && !event.altKey && !event.ctrlKey && !event.metaKey) {
-      return;
-    }
-    if ((key === 'PageUp' || key === 'ArrowUp') && !event.altKey && !event.ctrlKey && !event.metaKey) {
-      return;
-    }
   });
 
   var contactForm = document.getElementById('contact-form');
@@ -191,7 +215,10 @@
         return;
       }
 
-      if (submitButton) submitButton.disabled = true;
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.setAttribute('aria-busy', 'true');
+      }
       if (status) status.textContent = 'Sending your inquiry...';
 
       var isLocalFile = window.location.protocol === 'file:';
@@ -204,7 +231,10 @@
         var mailtoBody = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
         if (status) status.textContent = 'Your email application is opening with the inquiry.';
         window.location.href = 'mailto:rahmatsuryaputradilaga20@gmail.com?subject=' + mailtoSubject + '&body=' + mailtoBody;
-        if (submitButton) submitButton.disabled = false;
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.removeAttribute('aria-busy');
+        }
         return;
       }
 
@@ -228,8 +258,185 @@
       } catch (error) {
         if (status) status.textContent = 'We could not send your inquiry. Please try again or email rahmatsuryaputradilaga20@gmail.com.';
       } finally {
-        if (submitButton) submitButton.disabled = false;
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.removeAttribute('aria-busy');
+        }
       }
+    });
+  }
+
+  var certificationGrid = document.getElementById('certificationGrid');
+  var certifications = window.portfolioCertifications;
+
+  function getCertificateText(value) {
+    return value === undefined || value === null ? '' : String(value).trim();
+  }
+
+  function getCertificateFile(value, certificationId) {
+    var path = getCertificateText(value).replace(/\\/g, '/');
+    if (!path) return null;
+
+    var segments = path.split('/');
+    if (path.indexOf('assets/certificates/') !== 0 || segments.indexOf('..') !== -1 || /[?#%]/.test(path)) {
+      throw new Error('Certificate path for "' + certificationId + '" must be a local file under assets/certificates/.');
+    }
+
+    var extension = path.slice(path.lastIndexOf('.') + 1).toLowerCase();
+    if (['pdf', 'png', 'jpg', 'jpeg', 'webp'].indexOf(extension) === -1) {
+      throw new Error('Unsupported certificate file type for "' + certificationId + '". Use PDF, PNG, JPG, or WebP.');
+    }
+
+    return { path: path, type: extension === 'pdf' ? 'pdf' : 'image' };
+  }
+
+  function getVerificationUrl(value, certificationId) {
+    var url = getCertificateText(value);
+    if (!url) return '';
+
+    var parsed;
+    try {
+      parsed = new URL(url);
+    } catch (error) {
+      throw new Error('Verification URL for "' + certificationId + '" must be a valid absolute URL.');
+    }
+
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      throw new Error('Verification URL for "' + certificationId + '" must use HTTP or HTTPS.');
+    }
+    return parsed.href;
+  }
+
+  function appendCertificateMeta(container, label, value) {
+    if (!value) return;
+    var entry = document.createElement('div');
+    var term = document.createElement('dt');
+    var detail = document.createElement('dd');
+    term.textContent = label;
+    detail.textContent = value;
+    entry.appendChild(term);
+    entry.appendChild(detail);
+    container.appendChild(entry);
+  }
+
+  if (certificationGrid) {
+    if (!Array.isArray(certifications)) {
+      throw new Error('Certification data did not load. Check assets/js/certifications-data.js.');
+    }
+
+    certifications.forEach(function (certification) {
+      if (!certification || !certification.id || !certification.name || !certification.issuer || !certification.category) {
+        throw new Error('Each certification needs an id, name, issuer, and category.');
+      }
+
+      var file = getCertificateFile(certification.certificateFile, certification.id);
+      var verificationUrl = getVerificationUrl(certification.verificationUrl, certification.id);
+      var card = document.createElement('li');
+      card.className = 'certification-card reveal';
+      card.setAttribute('data-certification-id', certification.id);
+
+      var preview = document.createElement('button');
+      preview.type = 'button';
+      preview.className = 'certificate-preview';
+      preview.setAttribute('data-certificate-trigger', '');
+      preview.setAttribute('aria-label', 'Preview ' + certification.name + ' certificate');
+
+      var previewPlaceholder = document.createElement('span');
+      previewPlaceholder.className = 'certificate-preview-placeholder';
+      previewPlaceholder.setAttribute('aria-hidden', 'true');
+      var previewType = document.createElement('span');
+      var previewMessage = document.createElement('span');
+      previewType.textContent = file && file.type === 'pdf' ? 'PDF CERTIFICATE' : 'CERTIFICATE PREVIEW';
+      previewMessage.textContent = file ? 'Open viewer to preview document' : 'Original document not added';
+      previewPlaceholder.appendChild(previewType);
+      previewPlaceholder.appendChild(previewMessage);
+      preview.appendChild(previewPlaceholder);
+
+      if (file && file.type === 'image') {
+        var image = document.createElement('img');
+        image.className = 'certificate-card-image';
+        image.src = file.path;
+        image.alt = '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.hidden = true;
+        image.addEventListener('load', function () {
+          image.classList.add('is-loaded');
+          image.hidden = false;
+          previewPlaceholder.hidden = true;
+        }, { once: true });
+        image.addEventListener('error', function () {
+          previewMessage.textContent = 'Preview unavailable. Check the configured file path.';
+        }, { once: true });
+        if (image.complete && image.naturalWidth > 0) {
+          image.classList.add('is-loaded');
+          image.hidden = false;
+          previewPlaceholder.hidden = true;
+        }
+        preview.appendChild(image);
+      }
+
+      var content = document.createElement('div');
+      content.className = 'certification-card-content';
+
+      var category = document.createElement('p');
+      category.className = 'certification-card-category';
+      category.textContent = certification.category;
+
+      var title = document.createElement('h3');
+      title.textContent = certification.name;
+
+      var description = document.createElement('p');
+      description.className = 'certification-card-description';
+      description.textContent = getCertificateText(certification.description);
+
+      var issuer = document.createElement('p');
+      issuer.className = 'certification-card-issuer';
+      issuer.textContent = certification.issuer;
+
+      var date = getCertificateText(certification.issueDate);
+      var score = getCertificateText(certification.score);
+      var optionalMeta = document.createElement('p');
+      optionalMeta.className = 'certification-card-status';
+      if (date && score) {
+        optionalMeta.textContent = 'ISSUED ' + date + ' · TOEIC ' + score;
+      } else if (date) {
+        optionalMeta.textContent = 'ISSUED ' + date;
+      } else if (score) {
+        optionalMeta.textContent = 'TOEIC SCORE ' + score;
+      } else {
+        optionalMeta.textContent = file ? 'CERTIFICATE FILE AVAILABLE' : 'CERTIFICATE FILE PENDING';
+      }
+
+      var actions = document.createElement('div');
+      actions.className = 'certification-card-actions';
+
+      var openButton = document.createElement('button');
+      openButton.type = 'button';
+      openButton.className = 'certificate-open';
+      openButton.setAttribute('data-certificate-trigger', '');
+      openButton.textContent = 'VIEW CREDENTIAL ↗';
+
+      actions.appendChild(openButton);
+      if (verificationUrl) {
+        var verifyLink = document.createElement('a');
+        verifyLink.className = 'certificate-card-verify';
+        verifyLink.href = verificationUrl;
+        verifyLink.target = '_blank';
+        verifyLink.rel = 'noopener noreferrer';
+        verifyLink.textContent = 'VERIFY ↗';
+        actions.appendChild(verifyLink);
+      }
+
+      content.appendChild(category);
+      content.appendChild(title);
+      if (description.textContent) content.appendChild(description);
+      content.appendChild(issuer);
+      content.appendChild(optionalMeta);
+      content.appendChild(actions);
+      card.appendChild(preview);
+      card.appendChild(content);
+      certificationGrid.appendChild(card);
     });
   }
 
@@ -242,6 +449,9 @@
     sectionTitles.forEach(function (title) {
       title.classList.add('is-typed');
     });
+    window.addEventListener('scroll', updateNavigationState, { passive: true });
+    window.addEventListener('resize', updateNavigationState);
+    updateNavigationState();
   } else {
     sectionTitles.forEach(function (title) {
       var text = title.textContent.trim();
@@ -272,6 +482,7 @@
         var active = rect.top < viewportHeight * 0.84 && rect.bottom > viewportHeight * 0.16;
         title.classList.toggle('is-typed', active);
       });
+      updateNavigationState();
     }
 
     window.addEventListener('scroll', updateSectionState, { passive: true });
@@ -357,8 +568,28 @@
   var projectDialogEyebrow = document.getElementById('projectDialogEyebrow');
   var projectDialogMeta = document.getElementById('projectDialogMeta');
   var projectDialogLink = document.getElementById('projectDialogLink');
+  var projectDialogDetails = document.getElementById('projectDialogDetails');
+  var webOrchidDetails = document.getElementById('webOrchidDetails');
+  var projectDialogPreviewCaption = document.getElementById('projectDialogPreviewCaption');
   var projectDialogClose = projectDialog && projectDialog.querySelector('.project-dialog-close');
   var lastProjectCard = null;
+  var certificateDialog = document.getElementById('certificateDialog');
+  var certificateDialogClose = certificateDialog && certificateDialog.querySelector('.certificate-dialog-close');
+  var certificateDialogTitle = document.getElementById('certificateDialogTitle');
+  var certificateDialogIssuer = document.getElementById('certificateDialogIssuer');
+  var certificateDialogCategory = document.getElementById('certificateDialogCategory');
+  var certificateDialogMeta = document.getElementById('certificateDialogMeta');
+  var certificateViewer = document.getElementById('certificateViewer');
+  var certificateEmptyState = document.getElementById('certificateEmptyState');
+  var certificateEmptyTitle = document.getElementById('certificateEmptyTitle');
+  var certificateEmptyMessage = document.getElementById('certificateEmptyMessage');
+  var certificateImage = document.getElementById('certificateImage');
+  var certificatePdf = document.getElementById('certificatePdf');
+  var certificatePdfNote = document.getElementById('certificatePdfNote');
+  var certificateZoom = document.getElementById('certificateZoom');
+  var certificateDownload = document.getElementById('certificateDownload');
+  var certificateVerify = document.getElementById('certificateVerify');
+  var lastCertificateTrigger = null;
 
   function openProjectDialog(card) {
     if (!projectDialog || !projectDialogImage || !projectDialogTitle || !projectDialogDescription || !projectDialogEyebrow || !projectDialogMeta || !projectDialogLink) return;
@@ -376,8 +607,14 @@
     projectDialogImage.alt = image.alt;
     projectDialogTitle.textContent = title.textContent;
     projectDialogDescription.textContent = description.textContent;
-    projectDialogEyebrow.textContent = 'SELECTED PROJECT · ' + card.querySelector('.project-topline span:first-child').textContent;
+    var caseStudy = link.getAttribute('data-project-case-study');
+    projectDialog.setAttribute('data-project-case-study', caseStudy || '');
+    projectDialogEyebrow.textContent = link.getAttribute('data-project-eyebrow') || 'SELECTED PROJECT · ' + card.querySelector('.project-topline span:first-child').textContent;
     projectDialogMeta.replaceChildren();
+    if (projectDialogDetails) projectDialogDetails.hidden = caseStudy !== 'rideflow';
+    if (webOrchidDetails) webOrchidDetails.hidden = caseStudy !== 'web-orchid';
+    if (projectDialogPreviewCaption) projectDialogPreviewCaption.hidden = caseStudy !== 'rideflow';
+    projectDialogLink.hidden = false;
 
     Array.from(meta.children).forEach(function (tag) {
       var span = document.createElement('span');
@@ -399,6 +636,86 @@
     if (lastProjectCard) lastProjectCard.querySelector('.project-visual')?.focus({ preventScroll: true });
   }
 
+  function openCertificateDialog(certification, trigger) {
+    if (!certificateDialog || !certificateViewer || !certificateEmptyState || !certificateImage || !certificatePdf) return;
+
+    var file = getCertificateFile(certification.certificateFile, certification.id);
+    var verificationUrl = getVerificationUrl(certification.verificationUrl, certification.id);
+    certificateDialogTitle.textContent = certification.name;
+    certificateDialogIssuer.textContent = certification.issuer;
+    certificateDialogCategory.textContent = certification.category;
+    certificateDialogMeta.replaceChildren();
+    appendCertificateMeta(certificateDialogMeta, 'Certification date', getCertificateText(certification.issueDate));
+    appendCertificateMeta(certificateDialogMeta, 'Credential ID', getCertificateText(certification.credentialId));
+    if (certification.id === 'toeic') {
+      appendCertificateMeta(certificateDialogMeta, 'TOEIC score', getCertificateText(certification.score));
+    }
+    certificateDialogMeta.hidden = certificateDialogMeta.childElementCount === 0;
+
+    certificateViewer.classList.remove('is-zoomed');
+    certificateZoom.hidden = true;
+    certificateZoom.textContent = 'ZOOM IN';
+    certificateZoom.setAttribute('aria-pressed', 'false');
+    certificateDownload.hidden = true;
+    certificateDownload.removeAttribute('href');
+    certificateVerify.hidden = !verificationUrl;
+    certificateVerify.href = verificationUrl || '#';
+    certificatePdfNote.hidden = true;
+    certificatePdf.hidden = true;
+    certificatePdf.removeAttribute('src');
+    certificateImage.hidden = true;
+    certificateImage.classList.remove('is-loaded');
+    certificateImage.removeAttribute('src');
+    certificateImage.alt = '';
+    certificateEmptyState.hidden = false;
+    certificateEmptyTitle.textContent = 'Original document not added yet';
+    certificateEmptyMessage.textContent = 'Add the original file under assets/certificates/ and set certificateFile in assets/js/certifications-data.js. No sample certificate is shown.';
+
+    if (file && file.type === 'image') {
+      certificateEmptyTitle.textContent = 'Loading certificate preview';
+      certificateEmptyMessage.textContent = 'The original certificate file is loading.';
+      certificateImage.alt = certification.name + ' certificate';
+      certificateImage.onload = function () {
+        certificateImage.classList.add('is-loaded');
+        certificateImage.hidden = false;
+        certificateEmptyState.hidden = true;
+        certificateZoom.hidden = false;
+        certificateDownload.href = file.path;
+        certificateDownload.hidden = false;
+      };
+      certificateImage.onerror = function () {
+        certificateImage.hidden = true;
+        certificateEmptyTitle.textContent = 'Certificate preview unavailable';
+        certificateEmptyMessage.textContent = 'Check that the configured file exists under assets/certificates/.';
+      };
+      certificateImage.src = file.path;
+      if (certificateImage.complete) {
+        if (certificateImage.naturalWidth > 0) certificateImage.onload();
+        else certificateImage.onerror();
+      }
+    } else if (file && file.type === 'pdf') {
+      certificateEmptyState.hidden = true;
+      certificatePdf.src = file.path;
+      certificatePdf.hidden = false;
+      certificatePdfNote.hidden = false;
+      certificateDownload.href = file.path;
+      certificateDownload.hidden = false;
+    }
+
+    lastCertificateTrigger = trigger;
+    certificateDialog.showModal();
+    document.body.style.overflow = 'hidden';
+    certificateDialogClose && certificateDialogClose.focus();
+  }
+
+  function closeCertificateDialog() {
+    if (!certificateDialog || !certificateDialog.open) return;
+    certificateDialog.close();
+    document.body.style.overflow = '';
+    certificateViewer && certificateViewer.classList.remove('is-zoomed');
+    if (lastCertificateTrigger) lastCertificateTrigger.focus({ preventScroll: true });
+  }
+
   document.querySelectorAll('.project-visual').forEach(function (visual) {
     visual.setAttribute('tabindex', '0');
     visual.setAttribute('role', 'button');
@@ -416,12 +733,56 @@
     });
   });
 
+  document.querySelectorAll('.project-link[data-project-case-study]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      openProjectDialog(link.closest('.project-card'));
+    });
+  });
+
   projectDialogClose && projectDialogClose.addEventListener('click', closeProjectDialog);
+  projectDialog && projectDialog.addEventListener('cancel', function (event) {
+    event.preventDefault();
+    closeProjectDialog();
+  });
   projectDialog && projectDialog.addEventListener('click', function (event) {
     if (event.target === projectDialog) closeProjectDialog();
   });
   projectDialog && projectDialog.addEventListener('close', function () {
     document.body.style.overflow = '';
+  });
+
+  document.querySelectorAll('.certification-card [data-certificate-trigger]').forEach(function (trigger) {
+    trigger.addEventListener('click', function () {
+      var card = trigger.closest('.certification-card');
+      var certification = certifications.find(function (item) {
+        return item.id === card.getAttribute('data-certification-id');
+      });
+      if (!certification) {
+        console.error('Unable to find the certification data for this card.');
+        return;
+      }
+      openCertificateDialog(certification, trigger);
+    });
+  });
+
+  certificateDialogClose && certificateDialogClose.addEventListener('click', closeCertificateDialog);
+  certificateDialog && certificateDialog.addEventListener('cancel', function (event) {
+    event.preventDefault();
+    closeCertificateDialog();
+  });
+  certificateDialog && certificateDialog.addEventListener('click', function (event) {
+    if (event.target === certificateDialog) closeCertificateDialog();
+  });
+  certificateDialog && certificateDialog.addEventListener('close', function () {
+    document.body.style.overflow = '';
+  });
+
+  certificateZoom && certificateZoom.addEventListener('click', function () {
+    var zoomed = !certificateViewer.classList.contains('is-zoomed');
+    certificateViewer.classList.toggle('is-zoomed', zoomed);
+    certificateZoom.setAttribute('aria-pressed', String(zoomed));
+    certificateZoom.textContent = zoomed ? 'ZOOM OUT' : 'ZOOM IN';
   });
 
   if (projectGrid) {

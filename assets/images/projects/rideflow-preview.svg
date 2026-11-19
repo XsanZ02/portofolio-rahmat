@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+  <defs>
+    <linearGradient id="background" x1="120" y1="0" x2="1320" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D2521"/>
+      <stop offset="1" stop-color="#0D1110"/>
+    </linearGradient>
+    <linearGradient id="map" x1="720" y1="180" x2="1320" y2="780" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#26342D"/>
+      <stop offset="1" stop-color="#18221D"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#D9F27D"/>
+      <stop offset="1" stop-color="#A9CD58"/>
+    </linearGradient>
+    <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M38 0H0V38" stroke="#D8E5D8" stroke-opacity=".045"/>
+    </pattern>
+  </defs>
+  <rect width="1440" height="900" rx="36" fill="url(#background)"/>
+  <circle cx="210" cy="130" r="290" fill="#A9CD58" fill-opacity=".08"/>
+  <rect x="36" y="36" width="1368" height="828" rx="26" fill="#111715" stroke="#59655A" stroke-opacity=".55"/>
+  <path d="M36 116H1404" stroke="#536058" stroke-opacity=".5"/>
+  <rect x="36" y="36" width="1368" height="80" rx="26" fill="#151D19"/>
+  <path d="M36 90V116H1404V90" fill="#151D19"/>
+  <rect x="69" y="63" width="29" height="29" rx="9" fill="url(#accent)"/>
+  <path d="M77 77.5h13m-6.5-6.5v13" stroke="#172017" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="111" y="83" fill="#F2F4EC" font-family="Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="2">RIDEFLOW</text>
+  <text x="1295" y="81" fill="#B7C3B5" font-family="Arial,sans-serif" font-size="13" letter-spacing="1.5">ILLUSTRATIVE UI · NOT A SCREENSHOT</text>
+  <rect x="60" y="140" width="420" height="690" rx="20" fill="#17201B" stroke="#49564C"/>
+  <text x="91" y="194" fill="#9AA99A" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">YOUR NEXT RIDE</text>
+  <text x="91" y="239" fill="#F1F4EB" font-family="Arial,sans-serif" font-size="31" font-weight="700">Where to?</text>
+  <rect x="91" y="272" width="357" height="60" rx="13" fill="#202B24" stroke="#465447"/>
+  <circle cx="113" cy="302" r="5" fill="#D9F27D"/>
+  <text x="133" y="297" fill="#8C9B8D" font-family="Arial,sans-serif" font-size="11">PICKUP LOCATION</text>
+  <text x="133" y="317" fill="#E8EEE3" font-family="Arial,sans-serif" font-size="14">Your current location</text>
+  <rect x="91" y="344" width="357" height="60" rx="13" fill="#202B24" stroke="#465447"/>
+  <circle cx="113" cy="374" r="5" fill="#91B8FF"/>
+  <text x="133" y="369" fill="#8C9B8D" font-family="Arial,sans-serif" font-size="11">DESTINATION</text>
+  <text x="133" y="389" fill="#E8EEE3" font-family="Arial,sans-serif" font-size="14">Search a destination</text>
+  <text x="91" y="449" fill="#B6C2B3" font-family="Arial,sans-serif" font-size="13">CHOOSE A RIDE</text>
+  <rect x="91" y="466" width="170" height="83" rx="14" fill="#232E25" stroke="#D9F27D" stroke-width="1.5"/>
+  <path d="M109 507h28l-3.5-10h-20l-4.5 10Zm2 0v7m24-7v7m-23-1.5h21" stroke="#D9F27D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="150" y="501" fill="#EFF3E9" font-family="Arial,sans-serif" font-size="13" font-weight="700">CAR</text>
+  <text x="150" y="523" fill="#A7B3A5" font-family="Arial,sans-serif" font-size="11">Estimated fare</text>
+  <rect x="278" y="466" width="170" height="83" rx="14" fill="#1C261F" stroke="#465447"/>
+  <path d="M296 508h26l-3-9h-18l-5 9Zm2 0v6m22-6v6m-20-1h18" stroke="#B5C3B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="336" y="501" fill="#EFF3E9" font-family="Arial,sans-serif" font-size="13" font-weight="700">MOTORCYCLE</text>
+  <text x="336" y="523" fill="#A7B3A5" font-family="Arial,sans-serif" font-size="11">Estimated fare</text>
+  <rect x="91" y="574" width="357" height="1" fill="#455146"/>
+  <text x="91" y="612" fill="#A8B5A6" font-family="Arial,sans-serif" font-size="12">ROUTE ESTIMATE</text>
+  <text x="91" y="651" fill="#F2F4EC" font-family="Arial,sans-serif" font-size="26" font-weight="700">4.8 km</text>
+  <text x="254" y="651" fill="#F2F4EC" font-family="Arial,sans-serif" font-size="26" font-weight="700">~18 min</text>
+  <rect x="91" y="682" width="357" height="58" rx="15" fill="url(#accent)"/>
+  <text x="269.5" y="718" text-anchor="middle" fill="#182017" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="1">CONTINUE</text>
+  <text x="91" y="788" fill="#758477" font-family="Arial,sans-serif" font-size="11">Route and fare shown for illustration only</text>
+  <rect x="502" y="140" width="878" height="690" rx="20" fill="url(#map)" stroke="#49564C"/>
+  <rect x="502" y="140" width="878" height="690" rx="20" fill="url(#grid)"/>
+  <path d="M512 293 612 259 711 302 816 273 905 317 1008 279 1096 322 1207 275 1370 319M512 660 610 615 710 657 822 620 925 663 1026 618 1124 663 1230 614 1370 658M669 151 697 257 658 372 702 489 671 604 709 820M1103 148 1074 254 1122 363 1077 480 1112 590 1080 820M806 145 842 238 817 360 866 474 829 587 873 820M1276 151 1243 258 1280 371 1245 489 1283 599 1248 820" stroke="#718373" stroke-opacity=".34" stroke-width="13"/>
+  <path d="m532 493 111-47 107 34 106-53 100 48 109-35 106 50 140-53" stroke="#D4DCCB" stroke-opacity=".2" stroke-width="4" stroke-linecap="round"/>
+  <path d="M672 376 780 414 881 374 983 419 1091 382 1197 416 1303 374" stroke="#D4DCCB" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/>
+  <path d="M731 307C799 347 846 342 885 400s62 91 119 105 85-24 126-63" stroke="#D9F27D" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 0"/>
+  <circle cx="731" cy="307" r="12" fill="#D9F27D" stroke="#152019" stroke-width="5"/>
+  <circle cx="1130" cy="442" r="14" fill="#A9C6FF" stroke="#17211C" stroke-width="5"/>
+  <circle cx="1130" cy="442" r="30" stroke="#A9C6FF" stroke-opacity=".28" stroke-width="2"/>
+  <rect x="1057" y="190" width="281" height="58" rx="13" fill="#111815" fill-opacity=".9" stroke="#536058"/>
+  <circle cx="1080" cy="219" r="5" fill="#D9F27D"/>
+  <text x="1096" y="215" fill="#E8EEE3" font-family="Arial,sans-serif" font-size="12" font-weight="700">ROUTE PREVIEW</text>
+  <text x="1096" y="233" fill="#9EAE9F" font-family="Arial,sans-serif" font-size="11">Pickup to destination</text>
+  <rect x="528" y="775" width="310" height="34" rx="17" fill="#111815" fill-opacity=".84"/>
+  <text x="683" y="797" text-anchor="middle" fill="#B4C0B2" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.4">CONCEPT PREVIEW · NOT LIVE DATA</text>
+</svg>

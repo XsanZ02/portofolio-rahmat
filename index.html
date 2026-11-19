@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20260929">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261120-theme4">
 </head>
 <body>
   <header class="nav-wrap">
@@ -18,6 +18,7 @@
         <li><a href="#work">WORK</a></li>
         <li><a href="#services">WHAT I CAN DO</a></li>
         <li><a href="#about">ABOUT</a></li>
+        <li><a href="#certifications">CREDENTIALS</a></li>
         <li><a href="#resume">RESUME</a></li>
       </ul>
       <div class="nav-right">
@@ -27,13 +28,14 @@
       </div>
     </nav>
 
-    <div class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" inert>
       <a href="#work">WORK <span aria-hidden="true">↗</span></a>
       <a href="#services">WHAT I CAN DO <span aria-hidden="true">↗</span></a>
       <a href="#about">ABOUT <span aria-hidden="true">↗</span></a>
+      <a href="#certifications">CREDENTIALS <span aria-hidden="true">↗</span></a>
       <a href="#resume">RESUME <span aria-hidden="true">↗</span></a>
       <a href="#contact">CONTACT <span aria-hidden="true">↗</span></a>
-    </div>
+    </nav>
   </header>
 
   <main id="home">
@@ -54,7 +56,7 @@
       </div>
 
       <div class="portrait-wrap" id="portrait">
-        <img src="assets/images/2374.png" alt="Rahmat Surya" class="portrait-image" id="portraitImg" fetchpriority="high" decoding="async" draggable="false" />
+        <img src="assets/images/2374.webp" alt="Rahmat Surya" class="portrait-image" id="portraitImg" width="2172" height="2896" fetchpriority="high" decoding="async" draggable="false" />
       </div>
 
       <div class="hero-info">
@@ -84,7 +86,7 @@
 
       <div class="project-gallery reveal" aria-label="Galeri proyek">
         <div class="project-gallery-header">
-          <p><span class="project-current">01</span> / <span class="project-total">08</span> PROJECTS</p>
+          <p><span class="project-current">01</span> / <span class="project-total">10</span> PROJECTS</p>
           <div class="project-gallery-controls">
             <button class="project-slider-button" type="button" data-project-direction="previous" aria-label="Proyek sebelumnya">←</button>
             <button class="project-slider-button" type="button" data-project-direction="next" aria-label="Proyek berikutnya">→</button>
@@ -92,14 +94,30 @@
         </div>
 
         <div class="project-grid" tabindex="0" aria-label="Slide proyek. Gunakan tombol panah untuk berpindah.">
-        <article class="project-card reveal" id="project-web-orchid">
-          <a href="https://github.com/XsanZ02/web-orchid" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Buka kode Klinik Anggrek di GitHub">
+        <article class="project-card project-card--wide reveal" id="project-rideflow">
+          <a href="https://github.com/XsanZ02/app-ojol" class="project-link" target="_blank" rel="noopener noreferrer" data-project-case-study="rideflow" data-project-eyebrow="DIMATA BANGUN · TECHNICAL ASSESSMENT" aria-label="Lihat studi kasus RideFlow atau buka repositori GitHub">
             <div class="project-visual">
-              <img src="assets/images/projects/orchid.png" alt="Mockup sistem klasifikasi penyakit anggrek" loading="lazy" width="720" height="480" />
+              <img src="assets/images/projects/app-ojol.webp" alt="Pratinjau ilustratif antarmuka RideFlow, bukan screenshot aplikasi" loading="lazy" decoding="async" width="1440" height="900" />
+              <span class="project-visual-label">RIDE-HAILING PLATFORM</span>
+            </div>
+            <div class="project-content">
+              <div class="project-topline"><span>01</span><span class="project-source">DIMATA BANGUN · ASSESSMENT</span></div>
+              <h3>RideFlow</h3>
+              <p>Full-stack ride-hailing technical assessment connecting customer, driver, and admin experiences with maps, fare estimates, and live trip updates.</p>
+              <div class="project-meta"><span>NEXT.JS</span><span>QUARKUS</span><span>POSTGRESQL</span><span>LEAFLET</span><span>SSE</span></div>
+              <span class="project-more">VIEW DETAILS ↗</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="project-card reveal" id="project-web-orchid">
+          <a href="https://github.com/XsanZ02/web-orchid" class="project-link" target="_blank" rel="noopener noreferrer" data-project-case-study="web-orchid" data-project-eyebrow="WEB ORCHID · MACHINE LEARNING & COMPUTER VISION" aria-label="Lihat detail Klinik Anggrek dan akses repositori GitHub">
+            <div class="project-visual">
+              <img src="assets/images/projects/orchid.webp" alt="Mockup sistem klasifikasi penyakit anggrek" loading="lazy" decoding="async" width="720" height="480" />
               <span class="project-visual-label">AI CLASSIFICATION</span>
             </div>
             <div class="project-content">
-              <div class="project-topline"><span>01</span><span class="project-source"><img class="project-avatar" src="https://avatars.githubusercontent.com/u/136302662?s=48&amp;v=4" alt="" loading="lazy" />PERSONAL PROJECT</span></div>
+              <div class="project-topline"><span>02</span><span class="project-source"><img class="project-avatar" src="https://avatars.githubusercontent.com/u/136302662?s=48&amp;v=4" alt="" loading="lazy" />PERSONAL PROJECT</span></div>
               <h3>Klinik Anggrek</h3>
               <p>AI-powered web application for classifying orchid diseases using a custom CNN model integrated with a Flask web application.</p>
               <div class="project-meta"><span>PYTHON</span><span>CUSTOM CNN</span><span>FLASK</span></div>
@@ -111,11 +129,11 @@
         <article class="project-card project-card--narrow reveal" id="project-web-inventory">
           <a href="https://github.com/XsanZ02/web-inventory" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Buka kode StockFlow / Web Inventory di GitHub">
             <div class="project-visual">
-              <img src="assets/images/projects/web-inventory.png" alt="Mockup sistem manajemen inventaris" loading="lazy" width="720" height="480" />
+              <img src="assets/images/projects/web-inventory.webp" alt="Mockup sistem manajemen inventaris" loading="lazy" decoding="async" width="720" height="480" />
               <span class="project-visual-label">FULLSTACK INVENTORY</span>
             </div>
             <div class="project-content">
-              <div class="project-topline"><span>02</span><span class="project-source"><img class="project-avatar" src="https://avatars.githubusercontent.com/u/136302662?s=48&amp;v=4" alt="" loading="lazy" />PERSONAL PROJECT</span></div>
+              <div class="project-topline"><span>03</span><span class="project-source"><img class="project-avatar" src="https://avatars.githubusercontent.com/u/136302662?s=48&amp;v=4" alt="" loading="lazy" />PERSONAL PROJECT</span></div>
               <h3>StockFlow / Web Inventory</h3>
               <p>Fullstack inventory management system with authentication, product and supplier management, transaction tracking, stock control, and dashboard reporting.</p>
               <div class="project-meta"><span>LARAVEL</span><span>REACT</span><span>MYSQL</span></div>
@@ -127,11 +145,11 @@
         <article class="project-card project-card--narrow reveal" id="project-kita-insight">
           <a href="https://github.com/XsanZ02/ai-video-clipper" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Buka kode Kita.in Insight di GitHub">
             <div class="project-visual">
-              <img src="assets/images/projects/ai-clipper.png" alt="Mockup dashboard analisis sentimen" loading="lazy" width="720" height="480" />
+              <img src="assets/images/projects/ai-clipper.webp" alt="Mockup dashboard analisis sentimen" loading="lazy" decoding="async" width="720" height="480" />
               <span class="project-visual-label">AI DASHBOARD</span>
             </div>
             <div class="project-content">
-              <div class="project-topline"><span>03</span><span class="project-source"><img class="project-avatar" src="https://avatars.githubusercontent.com/u/136302662?s=48&amp;v=4" alt="" loading="lazy" />PERSONAL PROJECT</span></div>
+              <div class="project-topline"><span>04</span><span class="project-source"><img class="project-avatar" src="https://avatars.githubusercontent.com/u/136302662?s=48&amp;v=4" alt="" loading="lazy" />PERSONAL PROJECT</span></div>
               <h3>Kita.in Insight</h3>
               <p>Sentiment analysis dashboard project built with modern frontend tooling and NLP-driven data exploration for practical insight generation.</p>
               <div class="project-meta"><span>NEXT.JS</span><span>REACT</span><span>NLP</span></div>
@@ -143,11 +161,11 @@
         <article class="project-card project-card--wide reveal" id="project-web-outlet-os">
           <a href="https://github.com/XsanZ02/web-outlet-os" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Buka kode Web Outlet OS di GitHub">
             <div class="project-visual">
-              <img src="assets/images/projects/outlet.png" alt="Mockup dashboard Web Outlet OS" loading="lazy" width="720" height="480" />
+              <img src="assets/images/projects/outlet.webp" alt="Mockup dashboard Web Outlet OS" loading="lazy" decoding="async" width="720" height="480" />
               <span class="project-visual-label">DASHBOARD SYSTEM</span>
             </div>
             <div class="project-content">
-              <div class="project-topline"><span>04</span><span class="project-source"><img class="project-avatar" src="https://avatars.githubusercontent.com/u/136302662?s=48&amp;v=4" alt="" loading="lazy" />GITHUB REPOSITORY</span></div>
+              <div class="project-topline"><span>05</span><span class="project-source"><img class="project-avatar" src="https://avatars.githubusercontent.com/u/136302662?s=48&amp;v=4" alt="" loading="lazy" />GITHUB REPOSITORY</span></div>
               <h3>Web Outlet OS</h3>
               <p>Sistem manajemen outlet berbasis web untuk mengelola produk, transaksi, stok, dan operasional outlet dalam satu platform terintegrasi.</p>
               <div class="project-meta"><span>WEB APP</span><span>INVENTORY</span><span>TRANSACTIONS</span></div>
@@ -159,11 +177,11 @@
         <article class="project-card project-card--narrow reveal" id="project-dramakita">
           <a href="https://github.com/XsanZ02/dramakita" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Buka kode DramaKita di GitHub">
             <div class="project-visual">
-              <img src="assets/images/projects/drama-kita.png" alt="Mockup situs eksplorasi drama DramaKita" loading="lazy" width="720" height="480" />
+              <img src="assets/images/projects/drama-kita.webp" alt="Mockup situs eksplorasi drama DramaKita" loading="lazy" decoding="async" width="720" height="480" />
               <span class="project-visual-label">CULTURAL EXPLORER</span>
             </div>
             <div class="project-content">
-              <div class="project-topline"><span>05</span><span class="project-source"><img class="project-avatar" src="https://avatars.githubusercontent.com/u/136302662?s=48&amp;v=4" alt="" loading="lazy" />GITHUB REPOSITORY</span></div>
+              <div class="project-topline"><span>06</span><span class="project-source"><img class="project-avatar" src="https://avatars.githubusercontent.com/u/136302662?s=48&amp;v=4" alt="" loading="lazy" />GITHUB REPOSITORY</span></div>
               <h3>DramaKita</h3>
               <p>Platform web untuk eksplorasi dan penyajian informasi drama dengan antarmuka interaktif dan responsif.</p>
               <div class="project-meta"><span>WEB PLATFORM</span><span>RESPONSIVE</span><span>CONTENT</span></div>
@@ -175,11 +193,11 @@
         <article class="project-card project-card--wide reveal" id="project-system-photobooth">
           <a href="https://github.com/XsanZ02/system-photobooth" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Buka kode System Photobooth di GitHub">
             <div class="project-visual">
-              <img src="assets/images/projects/photobooth.png" alt="Mockup aplikasi photobooth" loading="lazy" width="720" height="480" />
+              <img src="assets/images/projects/photobooth.webp" alt="Mockup aplikasi photobooth" loading="lazy" decoding="async" width="720" height="480" />
               <span class="project-visual-label">PHOTO STUDIO</span>
             </div>
             <div class="project-content">
-              <div class="project-topline"><span>06</span><span class="project-source"><img class="project-avatar" src="https://avatars.githubusercontent.com/u/136302662?s=48&amp;v=4" alt="" loading="lazy" />GITHUB REPOSITORY</span></div>
+              <div class="project-topline"><span>07</span><span class="project-source"><img class="project-avatar" src="https://avatars.githubusercontent.com/u/136302662?s=48&amp;v=4" alt="" loading="lazy" />GITHUB REPOSITORY</span></div>
               <h3>System Photobooth</h3>
               <p>Aplikasi photobooth berbasis web untuk mengambil, mengelola, dan menyimpan hasil foto secara digital.</p>
               <div class="project-meta"><span>CAMERA</span><span>STORAGE</span><span>WEB</span></div>
@@ -191,11 +209,11 @@
         <article class="project-card reveal" id="project-kita-downloader">
           <a href="https://github.com/XsanZ02/Kita-Downloader" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Buka kode Kita Downloader di GitHub">
             <div class="project-visual">
-              <img src="assets/images/projects/downloader.png" alt="Mockup aplikasi Kita Downloader" loading="lazy" width="720" height="480" />
+              <img src="assets/images/projects/downloader.webp" alt="Mockup aplikasi Kita Downloader" loading="lazy" decoding="async" width="720" height="480" />
               <span class="project-visual-label">DOWNLOAD FLOW</span>
             </div>
             <div class="project-content">
-              <div class="project-topline"><span>07</span><span class="project-source"><img class="project-avatar" src="https://avatars.githubusercontent.com/u/136302662?s=48&amp;v=4" alt="" loading="lazy" />GITHUB REPOSITORY</span></div>
+              <div class="project-topline"><span>08</span><span class="project-source"><img class="project-avatar" src="https://avatars.githubusercontent.com/u/136302662?s=48&amp;v=4" alt="" loading="lazy" />GITHUB REPOSITORY</span></div>
               <h3>Kita Downloader</h3>
               <p>Aplikasi web untuk mempermudah proses pengunduhan konten digital melalui antarmuka yang sederhana dan responsif.</p>
               <div class="project-meta"><span>DOWNLOAD</span><span>RESPONSIVE</span><span>UX</span></div>
@@ -207,11 +225,11 @@
         <article class="project-card reveal" id="project-ai-video-clipper">
           <a href="https://github.com/XsanZ02/ai-video-clipper" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Buka kode AI Video Clipper di GitHub">
             <div class="project-visual">
-              <img src="assets/images/projects/ai-clipper.png" alt="Mockup sistem pemotongan video AI" loading="lazy" width="720" height="480" />
+              <img src="assets/images/projects/ai-clipper.webp" alt="Mockup sistem pemotongan video AI" loading="lazy" decoding="async" width="720" height="480" />
               <span class="project-visual-label">AI VIDEO TOOL</span>
             </div>
             <div class="project-content">
-              <div class="project-topline"><span>08</span><span class="project-source"><img class="project-avatar" src="https://avatars.githubusercontent.com/u/136302662?s=48&amp;v=4" alt="" loading="lazy" />GITHUB REPOSITORY</span></div>
+              <div class="project-topline"><span>09</span><span class="project-source"><img class="project-avatar" src="https://avatars.githubusercontent.com/u/136302662?s=48&amp;v=4" alt="" loading="lazy" />GITHUB REPOSITORY</span></div>
               <h3>AI Video Clipper</h3>
               <p>Project AI untuk mengeksplorasi otomatisasi proses pemotongan video dan identifikasi bagian konten yang relevan.</p>
               <div class="project-meta"><span>AI</span><span>VIDEO</span><span>AUTOMATION</span></div>
@@ -223,11 +241,11 @@
         <article class="project-card reveal" id="project-wedding-rifki-afrida">
           <a href="https://github.com/XsanZ02/wedding-rifki-afrida" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Buka kode Wedding Rifki dan Afrida di GitHub">
             <div class="project-visual">
-              <img src="assets/images/projects/wedding-rifki-afrida.png" alt="Mockup website undangan Wedding Rifki dan Afrida" loading="lazy" width="720" height="480" />
+              <img src="assets/images/projects/wedding-rifki-afrida.webp" alt="Mockup website undangan Wedding Rifki dan Afrida" loading="lazy" decoding="async" width="720" height="480" />
               <span class="project-visual-label">DIGITAL INVITATION</span>
             </div>
             <div class="project-content">
-              <div class="project-topline"><span>08</span><span class="project-source"><img class="project-avatar" src="https://avatars.githubusercontent.com/u/136302662?s=48&amp;v=4" alt="" loading="lazy" />GITHUB REPOSITORY</span></div>
+              <div class="project-topline"><span>10</span><span class="project-source"><img class="project-avatar" src="https://avatars.githubusercontent.com/u/136302662?s=48&amp;v=4" alt="" loading="lazy" />GITHUB REPOSITORY</span></div>
               <h3>Wedding Rifki &amp; Afrida</h3>
               <p>Website undangan pernikahan digital dengan desain modern, responsif, dan fitur informasi acara yang interaktif.</p>
               <div class="project-meta"><span>INVITATION</span><span>RESPONSIVE</span><span>EVENT</span></div>
@@ -237,7 +255,7 @@
         </article>
         </div>
 
-        <div class="project-slider-dots" aria-label="Pilih proyek">
+        <div class="project-slider-dots" role="group" aria-label="Pilih proyek">
           <button type="button" class="project-dot is-active" data-project-index="0" aria-label="Tampilkan proyek 1" aria-current="true"></button>
           <button type="button" class="project-dot" data-project-index="1" aria-label="Tampilkan proyek 2"></button>
           <button type="button" class="project-dot" data-project-index="2" aria-label="Tampilkan proyek 3"></button>
@@ -246,6 +264,8 @@
           <button type="button" class="project-dot" data-project-index="5" aria-label="Tampilkan proyek 6"></button>
           <button type="button" class="project-dot" data-project-index="6" aria-label="Tampilkan proyek 7"></button>
           <button type="button" class="project-dot" data-project-index="7" aria-label="Tampilkan proyek 8"></button>
+          <button type="button" class="project-dot" data-project-index="8" aria-label="Tampilkan proyek 9"></button>
+          <button type="button" class="project-dot" data-project-index="9" aria-label="Tampilkan proyek 10"></button>
         </div>
         <p class="project-swipe-hint">SWIPE OR USE ARROW KEYS TO EXPLORE</p>
       </div>
@@ -265,9 +285,9 @@
           <h3>Fullstack Web Development</h3>
           <p>End-to-end product development from interface design to backend APIs, database logic, and deployment readiness.</p>
           <div class="service-technologies" aria-label="Example technologies">
-            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="" /><span>Next.js</span></span>
-            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" /><span>React</span></span>
-            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="" /><span>Laravel</span></span>
+            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="" loading="lazy" decoding="async" /><span>Next.js</span></span>
+            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" loading="lazy" decoding="async" /><span>React</span></span>
+            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="" loading="lazy" decoding="async" /><span>Laravel</span></span>
           </div>
         </article>
         <article class="service-card reveal">
@@ -275,9 +295,9 @@
           <h3>Frontend Experience</h3>
           <p>Responsive, clean, and conversion-focused interfaces using modern JavaScript frameworks and polished UI systems.</p>
           <div class="service-technologies" aria-label="Example technologies">
-            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" /><span>React</span></span>
-            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" /><span>TypeScript</span></span>
-            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" /><span>Tailwind</span></span>
+            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" loading="lazy" decoding="async" /><span>React</span></span>
+            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" loading="lazy" decoding="async" /><span>TypeScript</span></span>
+            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" loading="lazy" decoding="async" /><span>Tailwind</span></span>
           </div>
         </article>
         <article class="service-card reveal">
@@ -285,9 +305,9 @@
           <h3>Backend & API Development</h3>
           <p>Robust business logic, authentication flows, and API design that scale with real product needs.</p>
           <div class="service-technologies" aria-label="Example technologies">
-            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="" /><span>PHP</span></span>
-            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="" /><span>Laravel</span></span>
-            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="" /><span>Node.js</span></span>
+            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="" loading="lazy" decoding="async" /><span>PHP</span></span>
+            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="" loading="lazy" decoding="async" /><span>Laravel</span></span>
+            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="" loading="lazy" decoding="async" /><span>Node.js</span></span>
           </div>
         </article>
         <article class="service-card reveal">
@@ -295,8 +315,8 @@
           <h3>Database Integration</h3>
           <p>Data modeling, schema design, and query optimization for reliable data-driven application experiences.</p>
           <div class="service-technologies" aria-label="Example technologies">
-            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" /><span>MySQL</span></span>
-            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg" alt="" /><span>Prisma</span></span>
+            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" loading="lazy" decoding="async" /><span>MySQL</span></span>
+            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg" alt="" loading="lazy" decoding="async" /><span>Prisma</span></span>
           </div>
         </article>
         <article class="service-card reveal">
@@ -304,8 +324,8 @@
           <h3>AI & Machine Learning</h3>
           <p>Practical AI implementations for image classification, decision support, automation, and intelligent product features.</p>
           <div class="service-technologies" aria-label="Example technologies">
-            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" /><span>Python</span></span>
-            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg" alt="" /><span>TensorFlow</span></span>
+            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" loading="lazy" decoding="async" /><span>Python</span></span>
+            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg" alt="" loading="lazy" decoding="async" /><span>TensorFlow</span></span>
           </div>
         </article>
         <article class="service-card reveal">
@@ -313,9 +333,9 @@
           <h3>UI Implementation</h3>
           <p>Clean component architecture and product-level implementation that balance visual quality with maintainability.</p>
           <div class="service-technologies" aria-label="Example technologies">
-            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" /><span>HTML</span></span>
-            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" /><span>CSS</span></span>
-            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="" /><span>Figma</span></span>
+            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" loading="lazy" decoding="async" /><span>HTML</span></span>
+            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" loading="lazy" decoding="async" /><span>CSS</span></span>
+            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="" loading="lazy" decoding="async" /><span>Figma</span></span>
           </div>
         </article>
         <article class="service-card reveal">
@@ -323,8 +343,8 @@
           <h3>Java &amp; Apache NetBeans</h3>
           <p>Java application development with Apache NetBeans for desktop and web-based software projects.</p>
           <div class="service-technologies" aria-label="Technologies">
-            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" /><span>Java</span></span>
-            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apache/apache-original.svg" alt="" /><span>Apache NetBeans</span></span>
+            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" loading="lazy" decoding="async" /><span>Java</span></span>
+            <span class="technology"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apache/apache-original.svg" alt="" loading="lazy" decoding="async" /><span>Apache NetBeans</span></span>
           </div>
         </article>
       </div>
@@ -341,7 +361,7 @@
       <div class="about-grid reveal">
         <aside class="profile-card" aria-label="Profil pengguna">
           <div class="profile-photo-wrap">
-            <img class="profile-photo" src="assets/images/2374.png" alt="Rahmat Surya Putra Dilaga" loading="lazy" width="720" height="840" />
+            <img class="profile-photo" src="assets/images/2374.webp" alt="Rahmat Surya Putra Dilaga" loading="lazy" decoding="async" width="2172" height="2896" />
             <span class="profile-availability"><i></i> AVAILABLE FOR WORK</span>
           </div>
           <div class="profile-details">
@@ -471,6 +491,17 @@
       </div>
     </section>
 
+    <section class="certifications-section" id="certifications" aria-labelledby="certifications-title">
+      <div class="section-heading reveal">
+        <div>
+          <div class="eyebrow">PROFESSIONAL CREDENTIALS</div>
+          <h2 id="certifications-title">Certifications &amp; credentials</h2>
+        </div>
+      </div>
+      <p class="certification-intro reveal">A curated record of professional learning. Credential details and original documents will appear here when available.</p>
+      <ul class="certification-list" id="certificationGrid" aria-label="Certifications and professional credentials"></ul>
+    </section>
+
     <section class="resume-section" id="resume" aria-labelledby="resume-title">
       <div class="section-heading reveal">
         <div>
@@ -554,7 +585,7 @@
           </label>
 
           <button class="cta-primary submit-btn" type="submit">SEND INQUIRY</button>
-          <p class="form-status" aria-live="polite"></p>
+          <p class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
         </form>
       </div>
     </section>
@@ -565,6 +596,7 @@
     <div class="project-dialog-content">
       <div class="project-dialog-image-wrap">
         <img id="projectDialogImage" src="" alt="" />
+        <p class="project-dialog-preview-caption" id="projectDialogPreviewCaption" hidden>Illustrative placeholder — replace with real RideFlow screenshots when available.</p>
       </div>
       <div class="project-dialog-copy">
         <p class="project-dialog-eyebrow" id="projectDialogEyebrow">SELECTED PROJECT</p>
@@ -574,8 +606,271 @@
         <a class="project-dialog-link" id="projectDialogLink" href="#" target="_blank" rel="noopener noreferrer">VIEW SOURCE ON GITHUB ↗</a>
       </div>
     </div>
+    <section class="project-dialog-details" id="projectDialogDetails" aria-label="RideFlow case study" hidden>
+      <div class="project-case-study-heading">
+        <p class="project-dialog-eyebrow">PROJECT CASE STUDY</p>
+        <p>Technical assessment project · Dimata Bangun</p>
+      </div>
+      <div class="project-case-study-grid">
+        <article class="project-case-study-card">
+          <p class="project-case-study-label">01 / THE PROBLEM</p>
+          <h3>One journey, three different needs.</h3>
+          <p>Ride booking spans passengers looking for a route and fare, drivers managing requests and verification, and administrators overseeing users and approvals. The assessment called for these workflows to connect through one coherent platform.</p>
+        </article>
+        <article class="project-case-study-card">
+          <p class="project-case-study-label">02 / OBJECTIVES</p>
+          <h3>Make the trip flow understandable.</h3>
+          <p>Bring role-specific access, pickup and destination selection, route and fare estimates, driver verification, and trip status updates into a full-stack web application.</p>
+        </article>
+        <article class="project-case-study-card project-case-study-card--wide">
+          <p class="project-case-study-label">03 / CONTRIBUTION</p>
+          <h3>Technical assessment for Dimata Bangun</h3>
+          <p>RideFlow was developed as a technical assessment project. This portfolio entry describes the project scope and supplied technical brief; individual ownership of specific components is not attributed here.</p>
+        </article>
+        <article class="project-case-study-card project-case-study-card--wide">
+          <p class="project-case-study-label">04 / SYSTEM ARCHITECTURE</p>
+          <h3>A web client connected to a role-aware API.</h3>
+          <div class="project-architecture" aria-label="Architecture overview">
+            <div><span>01</span><strong>Next.js 14</strong><small>React · TypeScript · App Router</small></div>
+            <span class="project-architecture-arrow" aria-hidden="true">→</span>
+            <div><span>02</span><strong>Quarkus REST API</strong><small>Java · JWT · SmallRye JWT · RBAC</small></div>
+            <span class="project-architecture-arrow" aria-hidden="true">→</span>
+            <div><span>03</span><strong>PostgreSQL</strong><small>Schema migrations with Flyway</small></div>
+          </div>
+          <p class="project-architecture-note">The client also integrates Leaflet and OpenStreetMap for maps, Photon for geocoding, Valhalla for routing estimates, and Server-Sent Events for trip status updates.</p>
+        </article>
+        <article class="project-case-study-card">
+          <p class="project-case-study-label">05 / ENGINEERING CHALLENGES</p>
+          <h3>Coordinate state across boundaries.</h3>
+          <p>The stated scope brings together role-based permissions, external geospatial services, configurable distance-based fares, and trip updates delivered asynchronously. These are the key integration concerns represented in the assessment brief.</p>
+        </article>
+        <article class="project-case-study-card">
+          <p class="project-case-study-label">06 / PROJECT STATUS</p>
+          <h3>Technical assessment project</h3>
+          <p>Presented as an assessment deliverable, not as a production-ready or commercially operated service. The source repository is available on GitHub; no live demo is provided.</p>
+        </article>
+        <article class="project-case-study-card project-case-study-card--wide">
+          <p class="project-case-study-label">07 / TECHNOLOGY STACK</p>
+          <div class="project-dialog-meta project-dialog-stack">
+            <span>Next.js 14</span><span>React</span><span>TypeScript</span><span>App Router</span>
+            <span>Java</span><span>Quarkus REST</span><span>JWT</span><span>SmallRye JWT</span>
+            <span>PostgreSQL</span><span>Leaflet</span><span>OpenStreetMap</span><span>Photon</span>
+            <span>Valhalla</span><span>Server-Sent Events</span><span>Flyway</span><span>REST API</span>
+            <span>Role-Based Access Control</span>
+          </div>
+        </article>
+        <article class="project-case-study-card project-case-study-card--wide">
+          <p class="project-case-study-label">08 / KEY FEATURES</p>
+          <ul class="project-feature-list">
+            <li><strong>Multi-role access</strong><span>Customer, driver, and admin experiences with JWT authentication and role-based access control.</span></li>
+            <li><strong>Ride booking</strong><span>Pickup and destination selection with route and distance estimates.</span></li>
+            <li><strong>Fare estimation</strong><span>Distance-based fares using configurable rates for motorcycle and car services.</span></li>
+            <li><strong>Maps &amp; geolocation</strong><span>Leaflet and OpenStreetMap mapping, Photon geocoding, and Valhalla route estimates.</span></li>
+            <li><strong>Live trip status</strong><span>Server-Sent Events deliver trip updates without a manual page refresh.</span></li>
+            <li><strong>Driver &amp; admin tools</strong><span>Driver registration, profile and document verification, plus user management and driver approval workflows.</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+    <section class="project-dialog-details" id="webOrchidDetails" aria-label="Web Orchid technical case study" hidden>
+      <div class="project-case-study-heading">
+        <p class="project-dialog-eyebrow">WEB ORCHID · TECHNICAL CASE STUDY</p>
+        <p>Machine Learning · Computer Vision · Web Application Integration</p>
+      </div>
+      <div class="project-case-study-grid">
+        <article class="project-case-study-card">
+          <p class="project-case-study-label">01 / PROJECT CONTEXT</p>
+          <h3>Turn a leaf image into a readable result.</h3>
+          <p>Klinik Anggrek is a Flask web application that accepts an orchid-leaf image, runs local CNN inference, and returns a classification with probabilities and plant-care information.</p>
+        </article>
+        <article class="project-case-study-card">
+          <p class="project-case-study-label">02 / CLASSIFICATION SCOPE</p>
+          <h3>Three mapped output classes.</h3>
+          <ul class="project-feature-list orchid-class-list">
+            <li><strong>Antraknosa</strong><span>One of the disease classes.</span></li>
+            <li><strong>Busuk Lunak</strong><span>One of the disease classes.</span></li>
+            <li><strong>Sehat</strong><span>Healthy leaf class.</span></li>
+          </ul>
+          <p>The repository does not document model accuracy or CNN layer and training parameters, so none are claimed here.</p>
+        </article>
+        <article class="project-case-study-card project-case-study-card--wide">
+          <p class="project-case-study-label">03 / TECHNOLOGY STACK</p>
+          <h3>How each technology contributes.</h3>
+          <div class="orchid-tech-grid" aria-label="Web Orchid technology stack">
+            <article class="orchid-tech-card">
+              <span class="orchid-tech-icon" aria-hidden="true">Py</span>
+              <div><h4>Python</h4><p>Runs the backend logic, image preprocessing, and machine-learning integration.</p></div>
+            </article>
+            <article class="orchid-tech-card">
+              <span class="orchid-tech-icon" aria-hidden="true">Fl</span>
+              <div><h4>Flask</h4><p>Serves the web app, receives image uploads, invokes prediction, and returns JSON.</p></div>
+            </article>
+            <article class="orchid-tech-card">
+              <span class="orchid-tech-icon" aria-hidden="true">TF</span>
+              <div><h4>TensorFlow</h4><p>Loads the local Keras model and runs inference on the preprocessed image arrays.</p></div>
+            </article>
+            <article class="orchid-tech-card">
+              <span class="orchid-tech-icon" aria-hidden="true">CNN</span>
+              <div><h4>Convolutional Neural Network</h4><p>The model maps leaf-image patterns to Antraknosa, Busuk Lunak, or Sehat.</p></div>
+            </article>
+            <article class="orchid-tech-card">
+              <span class="orchid-tech-icon" aria-hidden="true">NP</span>
+              <div><h4>NumPy</h4><p>Represents RGB pixels as float32 arrays for preprocessing and optional image analysis.</p></div>
+            </article>
+            <article class="orchid-tech-card">
+              <span class="orchid-tech-icon" aria-hidden="true">PIL</span>
+              <div><h4>Pillow</h4><p>Decodes the uploaded image and converts it to RGB before inference.</p></div>
+            </article>
+            <article class="orchid-tech-card">
+              <span class="orchid-tech-icon" aria-hidden="true">CV</span>
+              <div><h4>OpenCV (optional path)</h4><p>Performs basic leaf and lesion analysis when available; related checks degrade gracefully without it.</p></div>
+            </article>
+            <article class="orchid-tech-card">
+              <span class="orchid-tech-icon" aria-hidden="true">H</span>
+              <div><h4>HTML</h4><p>Structures the upload, diagnosis workflow, and prediction-result interface.</p></div>
+            </article>
+            <article class="orchid-tech-card">
+              <span class="orchid-tech-icon" aria-hidden="true">CSS</span>
+              <div><h4>CSS</h4><p>Defines the page layout, responsive presentation, and visual styling.</p></div>
+            </article>
+            <article class="orchid-tech-card">
+              <span class="orchid-tech-icon" aria-hidden="true">JS</span>
+              <div><h4>JavaScript</h4><p>Handles image preview and upload interactions, calls <code>POST /predict</code>, and renders results.</p></div>
+            </article>
+          </div>
+        </article>
+        <article class="project-case-study-card project-case-study-card--wide">
+          <p class="project-case-study-label">04 / IMAGE PROCESSING &amp; MODEL INTEGRATION</p>
+          <h3>Prepare consistent inputs for local inference.</h3>
+          <div class="orchid-implementation-grid">
+            <div class="orchid-implementation-card">
+              <h4>Upload and preprocess</h4>
+              <p>Flask receives the multipart field <code>image</code>. Pillow decodes it as RGB, NumPy creates a float32 pixel array, and TensorFlow resizes the input to 224 × 224 before values are scaled to [0, 1].</p>
+            </div>
+            <div class="orchid-implementation-card">
+              <h4>Load the local CNN</h4>
+              <p>The backend lazily loads <code>models/model.h5</code> on the first prediction and reuses the loaded model in memory. The model file is not included in the GitHub repository.</p>
+            </div>
+            <div class="orchid-implementation-card">
+              <h4>Run two inference passes</h4>
+              <p>The model predicts once on the full image and once on a center crop covering 60% of the image width and height (the central 20%–80% region).</p>
+            </div>
+            <div class="orchid-implementation-card">
+              <h4>Select the prediction mode</h4>
+              <p>The app compares the summed probabilities for Antraknosa and Busuk Lunak from both passes. It selects the crop output when that sum is higher; otherwise it selects the full-image output. This is a selection rule, not an accuracy claim or probability average.</p>
+            </div>
+          </div>
+          <p class="orchid-model-note"><strong>Model availability:</strong> <code>models/model.h5</code> is intentionally absent from the repository. Without that local file, <code>POST /predict</code> responds with HTTP 503.</p>
+        </article>
+        <article class="project-case-study-card project-case-study-card--wide">
+          <p class="project-case-study-label">05 / INFERENCE WORKFLOW</p>
+          <h3>From user upload to rendered result.</h3>
+          <div class="orchid-workflow" aria-label="Web Orchid image inference workflow">
+            <section class="orchid-workflow-stage">
+              <h4>01 / INPUT</h4>
+              <ol class="orchid-workflow-steps">
+                <li><span>01</span><div><strong>User uploads image</strong><small>Choose or drop an orchid-leaf photo.</small></div></li>
+                <li><span>02</span><div><strong>Flask receives file</strong><small>Multipart form field: <code>image</code>.</small></div></li>
+                <li><span>03</span><div><strong>Preprocess image</strong><small>RGB, 224 × 224, float values scaled to [0, 1].</small></div></li>
+              </ol>
+            </section>
+            <span class="orchid-workflow-arrow" aria-hidden="true">→</span>
+            <section class="orchid-workflow-stage">
+              <h4>02 / INFERENCE</h4>
+              <ol class="orchid-workflow-steps">
+                <li><span>04</span><div><strong>Load local TensorFlow CNN</strong><small>Load the model on first prediction.</small></div></li>
+                <li><span>05</span><div><strong>Full-image inference</strong><small>Predict from the complete preprocessed image.</small></div></li>
+                <li><span>06</span><div><strong>Center-crop inference</strong><small>Predict again using the central 60% crop.</small></div></li>
+              </ol>
+            </section>
+            <span class="orchid-workflow-arrow" aria-hidden="true">→</span>
+            <section class="orchid-workflow-stage">
+              <h4>03 / RESULT</h4>
+              <ol class="orchid-workflow-steps">
+                <li><span>07</span><div><strong>Compare disease probabilities</strong><small>Choose the pass with the higher combined disease probability.</small></div></li>
+                <li><span>08</span><div><strong>Finalize prediction</strong><small>Select class, confidence, distribution, and care information.</small></div></li>
+                <li><span>09</span><div><strong>Return JSON and render result</strong><small>Flask responds; JavaScript updates the result panel.</small></div></li>
+              </ol>
+            </section>
+          </div>
+        </article>
+        <article class="project-case-study-card project-case-study-card--wide">
+          <p class="project-case-study-label">06 / API DOCUMENTATION</p>
+          <h3>Small Flask API surface.</h3>
+          <div class="orchid-api-grid">
+            <div class="orchid-api-card">
+              <p><span>GET</span><code>/</code></p>
+              <h4>Main application page</h4>
+              <p>Renders the upload and diagnosis interface.</p>
+            </div>
+            <div class="orchid-api-card">
+              <p><span>POST</span><code>/predict</code></p>
+              <h4>Image prediction</h4>
+              <p>Accepts <code>multipart/form-data</code> with the image in the <code>image</code> field, preprocesses it, runs CNN inference, and returns JSON.</p>
+            </div>
+            <div class="orchid-api-card">
+              <p><span>GET</span><code>/health</code></p>
+              <h4>Local model-file check</h4>
+              <p>Returns <code>model_found</code> based on whether the configured local model file exists; it does not run an inference check.</p>
+            </div>
+          </div>
+          <div class="orchid-response-fields">
+            <h4><code>POST /predict</code> response fields</h4>
+            <dl>
+              <div><dt><code>prediksi</code></dt><dd>Selected class: Antraknosa, Busuk Lunak, or Sehat.</dd></div>
+              <div><dt><code>confidence</code></dt><dd>Selected class probability as a percentage.</dd></div>
+              <div><dt><code>mode</code></dt><dd><code>normal</code> for the full image or <code>focus</code> for the center crop.</dd></div>
+              <div><dt><code>distribusi</code></dt><dd>Probability values for the three classes.</dd></div>
+              <div><dt><code>info</code></dt><dd>Class information and care recommendation; optional image-analysis metadata may also be present.</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="project-case-study-card project-case-study-card--wide">
+          <p class="project-case-study-label">07 / DEVELOPMENT CHALLENGES &amp; APPROACH</p>
+          <h3>Make the model usable through a clear web flow.</h3>
+          <ul class="project-feature-list">
+            <li><strong>TensorFlow with Flask</strong><span>Load the local model lazily, keep inference server-side, and return a clear service error when the model file is missing.</span></li>
+            <li><strong>Upload and preprocessing</strong><span>Decode user images, convert to RGB, resize consistently, normalize pixels, and prepare the center crop.</span></li>
+            <li><strong>Dual inference</strong><span>Keep full-image and crop predictions distinct, then apply the repository's disease-probability selection rule.</span></li>
+            <li><strong>Interpretable response</strong><span>Present the chosen class, confidence, probability distribution, mode, and care information together.</span></li>
+            <li><strong>Model availability</strong><span>Expose a health endpoint that reports whether the configured local model file exists.</span></li>
+            <li><strong>Frontend integration</strong><span>Use JavaScript to preview uploads, send the HTTP request, show progress and errors, and render the returned prediction.</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
   </dialog>
 
-  <script src="assets/js/script.js?v=20260929" defer></script>
+  <dialog class="certificate-dialog" id="certificateDialog" aria-labelledby="certificateDialogTitle">
+    <button class="certificate-dialog-close" type="button" aria-label="Close certificate viewer">×</button>
+    <div class="certificate-dialog-content">
+      <header class="certificate-dialog-header">
+        <p class="certificate-dialog-eyebrow">PROFESSIONAL CREDENTIAL</p>
+        <h2 id="certificateDialogTitle"></h2>
+        <p id="certificateDialogIssuer"></p>
+        <p class="certificate-dialog-category" id="certificateDialogCategory"></p>
+      </header>
+      <dl class="certificate-dialog-meta" id="certificateDialogMeta" hidden></dl>
+      <div class="certificate-viewer-actions">
+        <button class="certificate-action" id="certificateZoom" type="button" aria-pressed="false" hidden>ZOOM IN</button>
+        <a class="certificate-action" id="certificateDownload" href="#" download hidden>DOWNLOAD CERTIFICATE ↓</a>
+        <a class="certificate-action" id="certificateVerify" href="#" target="_blank" rel="noopener noreferrer" hidden>VERIFY CREDENTIAL ↗</a>
+      </div>
+      <div class="certificate-viewer" id="certificateViewer">
+        <div class="certificate-empty-state" id="certificateEmptyState" role="status" aria-live="polite">
+          <span class="certificate-empty-mark" aria-hidden="true"></span>
+          <p class="certificate-empty-label">CERTIFICATE PREVIEW</p>
+          <h3 id="certificateEmptyTitle">Original document not added yet</h3>
+          <p id="certificateEmptyMessage">Add the certificate file under <code>assets/certificates/</code> and set its path in <code>assets/js/certifications-data.js</code>.</p>
+        </div>
+        <img class="certificate-image" id="certificateImage" alt="" hidden />
+        <iframe class="certificate-pdf" id="certificatePdf" title="Certificate PDF preview" loading="lazy" hidden></iframe>
+      </div>
+      <p class="certificate-pdf-note" id="certificatePdfNote" hidden>If the PDF preview is unavailable in this browser, use Download Certificate to open the original file.</p>
+    </div>
+  </dialog>
+
+  <script src="assets/js/certifications-data.js?v=20261120-ux1" defer></script>
+  <script src="assets/js/script.js?v=20261120-ux4" defer></script>
 </body>
 </html>
