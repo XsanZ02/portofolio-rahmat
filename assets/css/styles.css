@@ -1242,6 +1242,90 @@ main > section.is-current:not(.hero) {
   line-height: 1.65;
 }
 
+.ocean-gallery-card {
+  padding: clamp(20px, 3vw, 30px);
+}
+
+.ocean-gallery {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ocean-gallery-item {
+  grid-column: span 2;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.ocean-gallery-item--wide {
+  grid-column: span 4;
+  grid-row: span 2;
+}
+
+.ocean-gallery-item img {
+  width: 100%;
+  height: 220px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  object-fit: cover;
+  background: var(--bg);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.ocean-gallery-item--wide img {
+  height: 452px;
+}
+
+.ocean-gallery-item:hover img,
+.ocean-gallery-item:focus-visible img {
+  transform: translateY(-4px);
+  border-color: var(--ink-soft);
+  box-shadow: 0 18px 36px var(--shadow-soft);
+}
+
+.ocean-gallery-item span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.ocean-project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ocean-project-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 18px;
+  border: 1px solid var(--accent-action);
+  border-radius: 999px;
+  background: var(--accent-action);
+  color: var(--accent-action-foreground);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.ocean-project-actions a:hover,
+.ocean-project-actions a:focus-visible {
+  background: var(--accent-action-hover);
+  transform: translateY(-2px);
+}
+
 .orchid-tech-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1581,6 +1665,30 @@ main > section.is-current:not(.hero) {
   .project-architecture-arrow {
     justify-self: center;
     transform: rotate(90deg);
+  }
+
+  .ocean-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .ocean-gallery-item,
+  .ocean-gallery-item--wide {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .ocean-gallery-item img,
+  .ocean-gallery-item--wide img {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .ocean-project-actions {
+    display: grid;
+  }
+
+  .ocean-project-actions a {
+    width: 100%;
   }
 }
 

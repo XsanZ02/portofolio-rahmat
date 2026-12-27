@@ -570,6 +570,7 @@
   var projectDialogLink = document.getElementById('projectDialogLink');
   var projectDialogDetails = document.getElementById('projectDialogDetails');
   var webOrchidDetails = document.getElementById('webOrchidDetails');
+  var oceanDynastyDetails = document.getElementById('oceanDynastyDetails');
   var projectDialogPreviewCaption = document.getElementById('projectDialogPreviewCaption');
   var projectDialogClose = projectDialog && projectDialog.querySelector('.project-dialog-close');
   var lastProjectCard = null;
@@ -613,6 +614,7 @@
     projectDialogMeta.replaceChildren();
     if (projectDialogDetails) projectDialogDetails.hidden = caseStudy !== 'rideflow';
     if (webOrchidDetails) webOrchidDetails.hidden = caseStudy !== 'web-orchid';
+    if (oceanDynastyDetails) oceanDynastyDetails.hidden = caseStudy !== 'ocean-dynasty-bali';
     if (projectDialogPreviewCaption) projectDialogPreviewCaption.hidden = caseStudy !== 'rideflow';
     projectDialogLink.hidden = false;
 
@@ -622,7 +624,16 @@
       projectDialogMeta.appendChild(span);
     });
 
-    projectDialogLink.href = link.href;
+    if (caseStudy === 'ocean-dynasty-bali') {
+      projectDialogLink.href = 'https://ocean-dynasty-bali.vercel.app/';
+      projectDialogLink.textContent = 'LIVE PREVIEW ↗';
+    } else if (caseStudy === 'web-orchid') {
+      projectDialogLink.href = link.href;
+      projectDialogLink.textContent = 'VIEW SOURCE ON GITHUB ↗';
+    } else {
+      projectDialogLink.href = link.href;
+      projectDialogLink.textContent = 'VIEW SOURCE ON GITHUB ↗';
+    }
     lastProjectCard = card;
     projectDialog.showModal();
     document.body.style.overflow = 'hidden';
@@ -737,6 +748,15 @@
     link.addEventListener('click', function (event) {
       event.preventDefault();
       openProjectDialog(link.closest('.project-card'));
+    });
+  });
+
+  document.querySelectorAll('[data-ocean-preview]').forEach(function (trigger) {
+    trigger.addEventListener('click', function () {
+      if (!projectDialogImage) return;
+      projectDialogImage.src = trigger.getAttribute('data-ocean-preview');
+      projectDialogImage.alt = trigger.querySelector('img')?.alt || 'Ocean Dynasty Bali project preview';
+      projectDialogImage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     });
   });
 
